@@ -1,0 +1,20 @@
+{
+  "name": "@bljobsite/sync-worker",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node --import tsx src/run.ts"
+  },
+  "dependencies": {
+    "@bljobsite/ats-greenhouse": "*",
+    "@bljobsite/core": "*",
+    "@bljobsite/db": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

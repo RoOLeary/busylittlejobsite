@@ -1,0 +1,24 @@
+{
+  "name": "bljobsite",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @bljobsite/core -w @bljobsite/db -w @bljobsite/ats-greenhouse -w @bljobsite/sync-worker",
+    "predev": "npm run build:packages",
+    "prebuild": "npm run build:packages",
+    "dev": "npm run dev -w @bljobsite/web",
+    "build": "npm run build -w @bljobsite/web",
+    "build:opennext": "npm run build:opennext -w @bljobsite/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "sync:poll": "npm run start -w @bljobsite/sync-worker",
+    "db:seed": "npm run seed -w @bljobsite/db"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
