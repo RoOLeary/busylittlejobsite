@@ -24,6 +24,7 @@ All data access is scoped by `tenantId`.
 - `AtsConnection` — provider, encrypted credentials ref, sync cursor
 - `Job` — normalized posting (`external.provider` + `external.externalId` unique per tenant)
 - `SyncRun` — observability per connection
+- `ApplicationReceipt` (planned) — tenant-scoped lookup for applicant assistant (`reference`, `emailHash`, `atsApplicationId`, `jobId`, stage cache)
 
 ## Realtime model
 
@@ -44,3 +45,4 @@ MongoDB is the source of truth. Public pages use **ISR + tagged revalidation**. 
 | P2 | Filters + search |
 | P3 | Apply flows (on-site forms → ATS; Greenhouse v0) |
 | P4 | More ATS + admin UI |
+| P5 | Applicant assistant — floating trigger + slide-in sheet, verify (email + reference + factor), ATS stage sync, tenant toggle `features.applicantAssistant` |

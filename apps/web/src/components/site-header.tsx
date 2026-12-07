@@ -1,5 +1,7 @@
 import type { Tenant } from "@bljobsite/core";
 import Link from "next/link";
+import { showsApplicantAssistant } from "@/lib/applicant-assistant";
+import { ApplicantAssistantNavTrigger } from "./applicant-assistant-triggers";
 import { BrandWordmark, isProductBrand } from "./brand-wordmark";
 
 export function SiteHeader({ tenant }: { tenant: Tenant }) {
@@ -24,7 +26,12 @@ export function SiteHeader({ tenant }: { tenant: Tenant }) {
             <span>{tenant.branding.siteName}</span>
           )}
         </Link>
-        <nav>
+        <nav className="flex items-center gap-6 md:gap-8">
+          {showsApplicantAssistant(tenant) && (
+            <ApplicantAssistantNavTrigger className="text-sm tracking-widest uppercase transition-colors hover:text-red-600">
+              My application
+            </ApplicantAssistantNavTrigger>
+          )}
           <Link
             href="/jobs"
             className="text-sm tracking-widest uppercase transition-colors hover:text-red-600"

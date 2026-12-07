@@ -23,6 +23,10 @@ export const metadata: Metadata = {
     template: "%s | busy little jobsite",
   },
   description: "Careers pages synced with your ATS — open roles and on-site apply.",
+  icons: {
+    icon: [{ url: "/icon.jpg", type: "image/jpeg" }],
+    apple: [{ url: "/icon.jpg", type: "image/jpeg" }],
+  },
 };
 
 export const viewport: Viewport = {

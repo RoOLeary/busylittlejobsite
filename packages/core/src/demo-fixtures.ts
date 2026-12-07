@@ -23,6 +23,7 @@ export const demoTenant: Tenant = {
     search: true,
     filters: true,
     applyMode: "hybrid",
+    applicantAssistant: true,
   },
   defaultLocale: "en",
   createdAt: new Date("2025-01-01T00:00:00.000Z"),

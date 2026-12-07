@@ -5,6 +5,7 @@ import { applicationFormIsMultistep } from "@bljobsite/core";
 import { useActionState, useRef, useState } from "react";
 import { submitApplication, type ApplicationState } from "@/actions/submit-application";
 import { validateApplicationFields } from "@/lib/application-validation";
+import { ApplicantAssistantTrackButton } from "./applicant-assistant-triggers";
 import { ApplyFormField } from "./apply-form-field";
 
 const initialState: ApplicationState = { success: false };
@@ -27,6 +28,8 @@ export function JobApplyForm({
 
   const currentStep = steps[stepIndex];
 
+  const applicantEmail = state.values?.email ?? state.values?.Email;
+
   if (state.success) {
     return (
       <div role="status" className="max-w-xl border-l-4 border-red-500 pl-6">
@@ -36,6 +39,18 @@ export function JobApplyForm({
         <p className="mt-4 text-lg text-white/80">
           Thanks for applying for {jobTitle}. The hiring team will follow up by email.
         </p>
+        {state.applicationRef && (
+          <p className="mt-4 font-mono text-sm text-white/60">
+            Reference: <span className="text-white">{state.applicationRef}</span>
+          </p>
+        )}
+        <ApplicantAssistantTrackButton
+          email={applicantEmail}
+          reference={state.applicationRef}
+          className="mt-8 inline-block border-2 border-white bg-white px-6 py-3 text-sm font-bold tracking-widest text-black uppercase transition-colors hover:border-red-500 hover:bg-red-600 hover:text-white"
+        >
+          Track in My application
+        </ApplicantAssistantTrackButton>
       </div>
     );
   }

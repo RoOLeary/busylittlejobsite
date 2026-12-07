@@ -1,9 +1,11 @@
 import type { Tenant } from "@bljobsite/core";
 import type { ReactNode } from "react";
+import { showsApplicantAssistant } from "@/lib/applicant-assistant";
+import { ApplicantAssistantRoot } from "./applicant-assistant-sheet";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
-export function SiteShell({ tenant, children }: { tenant: Tenant; children: ReactNode }) {
+function ShellLayout({ tenant, children }: { tenant: Tenant; children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader tenant={tenant} />
@@ -11,4 +13,14 @@ export function SiteShell({ tenant, children }: { tenant: Tenant; children: Reac
       <SiteFooter tenant={tenant} />
     </div>
   );
+}
+
+export function SiteShell({ tenant, children }: { tenant: Tenant; children: ReactNode }) {
+  const layout = <ShellLayout tenant={tenant}>{children}</ShellLayout>;
+
+  if (showsApplicantAssistant(tenant)) {
+    return <ApplicantAssistantRoot>{layout}</ApplicantAssistantRoot>;
+  }
+
+  return layout;
 }

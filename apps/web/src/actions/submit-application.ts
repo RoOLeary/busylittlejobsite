@@ -14,7 +14,16 @@ export type ApplicationState = {
   success: boolean;
   errors?: string[];
   values?: Record<string, string>;
+  applicationRef?: string;
 };
+
+function makeApplicationRef(job: Job, values: Record<string, string>): string {
+  const email = values.email ?? values.Email ?? "";
+  const tail = email.includes("@") ? email.split("@")[0]!.slice(-4) : "DEMO";
+  const slugPart = job.slug.replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase() || "JOB";
+  const suffix = tail.padStart(4, "X").slice(-4).toUpperCase();
+  return `BLJ-${slugPart}-${suffix}`;
+}
 
 function collectValues(fields: ApplicationField[], formData: FormData): Record<string, string> {
   const values: Record<string, string> = {};
@@ -73,9 +82,11 @@ export async function submitApplication(
     return { success: false, errors: check.errors, values: collectValues(fields, formData) };
   }
 
+  const values = collectValues(fields, formData);
+
   if (useMockData() && !process.env.GREENHOUSE_JOB_BOARD_API_KEY) {
     await new Promise((r) => setTimeout(r, 600));
-    return { success: true };
+    return { success: true, applicationRef: makeApplicationRef(job, values) };
   }
 
   const creds = await getGreenhouseCredentials(tenant._id);
@@ -94,7 +105,7 @@ export async function submitApplication(
       apiKey: creds.jobBoardApiKey,
       body: buildGreenhouseFormData(fields, formData),
     });
-    return { success: true };
+    return { success: true, applicationRef: makeApplicationRef(job, values) };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Submission failed";
     return {

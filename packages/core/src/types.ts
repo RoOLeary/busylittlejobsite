@@ -23,6 +23,8 @@ export interface TenantFeatures {
   search: boolean;
   filters: boolean;
   applyMode: ApplyMode;
+  /** Applicant-facing status assistant (chat + verification). */
+  applicantAssistant?: boolean;
 }
 
 export interface Tenant {
